@@ -17,16 +17,13 @@ function App() {
   }
   function handleDecreseCounts() {
     setCounts((c) => c - steps);
+    setTimeStamp(() => Date.now() - oneDay * (counts * -1 + steps));
   }
   function handleIncreaseCounts() {
+    console.log("before " + counts);
     setCounts((c) => c + steps);
+    setTimeStamp(() => Date.now() + oneDay * (counts + steps));
   }
-  let msg = "";
-  if (counts == 0) msg = `Today is ${getDateString(Date.now())}`;
-  if (counts > 0)
-    msg = `${counts} day from Today is ${getDateString(Date.now())}`;
-  if (counts < 0)
-    msg = `${counts * -1} day ago was ${getDateString(Date.now())}`;
   return (
     <div className="container">
       <div className="counter">
@@ -39,7 +36,13 @@ function App() {
         <p>Counts: {counts}</p>
         <button onClick={handleIncreaseCounts}>+</button>
       </div>
-      <div>{msg}</div>
+      <div>
+        {counts == 0
+          ? `Today is ${getDateString(timeStamp)}`
+          : counts > 0
+            ? `${counts} day from Today is ${getDateString(timeStamp)}`
+            : `${counts * -1} day ago was ${getDateString(timeStamp)}`}
+      </div>
     </div>
   );
 }
